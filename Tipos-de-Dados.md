@@ -11,13 +11,40 @@ Nós para listas duplamente encadeadas
 	long int key;
 	struct DoubleNode* next;
 	struct DoubleNode* previous;
-};`
+};`  
+  
+Nós para árvores binárias de busca  
+`struct nodeBST{
+	long int key;
+	struct nodeBST* right;
+	struct nodeBST* left;
+};`  
+  
+Nós para árvores AVL  
+`struct nodeAVL{
+	long int key;
+	int balanceFactor;
+	struct nodeAVL* right;
+	struct nodeAVL* left;
+};`  
+  
+Nós para árvores Red-Black  
+`struct nodeRB{  
+	long int key;  
+	int blackHeight;  
+	Color color;  
+	struct nodeRB* right;  
+	struct nodeRB* left;  
+	struct nodeRB* father;  
+};`  
 
 As structs acima são referenciadas pelo projeto da seguinte maneira  
 `typedef struct DoubleNode dnode;`  
-`typedef struct Node node;`
-
-
+`typedef struct Node node;`  
+`typedef struct nodeBST nodetree;`  
+`typedef struct nodeAVL nodeavl;`  
+`typedef struct nodeRB noderb;`  
+  
 ## Listas
 ###Lista Encadeada
 Listas encadeadas são representadas pela seguinte estrutura  
@@ -66,6 +93,13 @@ Filas são representadas pela seguinte estrutura
 	long int nodes;
 };`  
 Da mesma maneira que a pilha, a variável `queue` representa a fila de elementos.
+### Deque
+Deques são representadas pela seguinte estrutura  
+`struct Deque {
+	node* startOfQueue;
+	node* endOfQueue;
+	unsigned long int nodes;
+};`  
 
 ### Pilha e Fila (estáticas)
 Pilhas e Filas estáticas usam o mesmo tipo abstrato de dado:  
